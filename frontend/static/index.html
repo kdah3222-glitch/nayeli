@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventario y Ventas - Diseño</title>
+  <meta name="description" content="Sistema de inventario y ventas — demo de diseño con panel, productos, caja y facturación.">
+  <meta name="theme-color" content="#f97316">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Inventario y Ventas">
+  <meta property="og:description" content="Panel moderno para inventario, ventas, caja e historiales.">
+  <meta property="og:image" content="./favicon.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Inventario y Ventas">
+  <meta name="twitter:description" content="Panel moderno para inventario, ventas, caja e historiales.">
+  <meta name="twitter:image" content="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <nav class="topbar">
+    <div class="brand">Inventario</div>
+    <div class="spacer"></div>
+    <div id="navLinks" class="navlinks" style="display:none">
+      <a id="navHome" href="#/home">Inicio</a>
+      <a id="navProducts" href="#/products">Productos</a>
+      <a id="navSales" href="#/sales">Ventas</a>
+      <a id="navCash" href="#/cash">Caja</a>
+      <a id="navHistory" href="#/history">Historial</a>
+      <a id="navClients" href="#/clients">Clientes</a>
+      <a id="navUsers" href="#/users">Usuarios</a>
+      <button id="btnLogout" class="btn" onclick="logout()">Salir</button>
+    </div>
+  </nav>
+
+  <main id="app" class="container"></main>
+  <div id="modalRoot"></div>
+
+  <div id="toast" class="toast" style="display:none"></div>
+
+  <script>
+    (function(){
+      var host = (window.location && window.location.hostname) || '';
+      var isLocal = host === '127.0.0.1' || host === 'localhost';
+      // En desarrollo usa backend local; en producción (Netlify) usa rutas relativas
+      window.API_BASE = isLocal ? 'http://127.0.0.1:8001' : '';
+    })();
+  </script>
+  <script src="./app.js"></script>
+</body>
+</html>
