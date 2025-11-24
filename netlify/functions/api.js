@@ -87,13 +87,13 @@ exports.handler = async (event) => {
       }
     }catch(_e){ params = {}; }
     const { username, password } = params;
-    // Modo demo en Netlify: no dependemos del estado en memoria, que puede
-    // reiniciarse entre peticiones. Solo distinguimos admin/admin vs resto.
+    // Modo demo en Netlify: nunca rechazamos por credenciales, solo
+    // diferenciamos admin/admin vs el resto (cajero).
     if (username === 'admin' && password === 'admin'){
       return json(200, { access_token: 'dev', role: 'admin' });
     }
-    if (username){
-      // Cualquier otro usuario se trata como cajero en modo demo
+    if (username || password){
+      // Cualquier otro caso entra como cajero
       return json(200, { access_token: 'dev', role: 'cajero' });
     }
     return json(401, { detail:'invalid_credentials' });
